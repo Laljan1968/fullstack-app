@@ -1,22 +1,17 @@
-require ('dotenv').config()
-const express= require('express')
-const app = express();
+require('dotenv').config()
+const express = require('express')
+const app = express()
 
-const PORT =4000;
+const PORT = process.env.PORT || 4000
 
-app.get("/", (req, res, )=>{
-
+app.get("/", (req, res) => {
     res.send("Home Page")
-
-})
-app.get("/twitter", (req, res, )=>{
-
-    res.send(' <h1>T Home Page</h1> ')
-
 })
 
-app.listen(process.env.PORT, ()=>{
+app.get("/twitter", (req, res) => {
+    res.send("<h1>T Home Page</h1>")
+})
 
-    console.log(`You are listning at Port ${PORT}`);
-    
+app.listen(PORT, () => {
+    console.log(`You are listening at Port ${PORT}`)
 })
