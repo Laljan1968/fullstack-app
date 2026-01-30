@@ -1,11 +1,9 @@
 import express from 'express';
-require('dotenv').config()
+import { configDotenv } from 'dotenv';
 
 
 const app = express();
-
-const port = (process.env.port)
-
+const PORT =4000;
 
 app.get("/", (req, res, )=>{
 
@@ -18,4 +16,8 @@ app.get("/twitter", (req, res, )=>{
 
 })
 
-app.listen(port)
+app.listen(process.env.PORT, ()=>{
+
+    console.log(`You are listning at Port ${PORT}`);
+    
+})
